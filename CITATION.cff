@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the following paper."
+type: software
+title: "rlz-ref"
+abstract: "Relative Lempel-Ziv compression of differential suffix arrays and other integer sequences."
+authors:
+  - family-names: Nalbach
+    given-names: Lukas
+    orcid: https://orcid.org/0009-0002-2839-2969
+    affiliation: TU Dortmund University
+repository-code: https://github.com/LukasNalbach/rlz-ref
+license: MIT
+keywords:
+  - relative Lempel-Ziv
+  - suffix array
+  - compression
+preferred-citation:
+  type: conference-paper
+  title: "RLZ-r and LZ-End-r: Enhancing Move-r"
+  authors:
+    - family-names: Dinklage
+      given-names: Patrick
+    - family-names: Fischer
+      given-names: Johannes
+    - family-names: Nalbach
+      given-names: Lukas
+      orcid: https://orcid.org/0009-0002-2839-2969
+    - family-names: Zumbrink
+      given-names: Jan
+  year: 2025
+  collection-type: proceedings
+  collection-title: "String Processing and Information Retrieval (SPIRE 2025)"
+  start: 64
+  end: 78
+  publisher:
+    name: Springer
+  doi: 10.1007/978-3-032-05228-5_7
