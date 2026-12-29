@@ -1,10 +1,11 @@
 # rlz-ref
 
-This repository contains a C++ implementation of relative Lempel-Ziv (RLZ) compression [1] of differentially encoded
-integer sequences, e.g. the differential suffix array [2, 3].
+This repository contains a C++ library for relative Lempel-Ziv (RLZ) compression [1] of integer sequences. RLZ stores a
+sequence as copies of parts of a shorter reference. The library stores the differences of consecutive values, which is
+useful e.g. for the suffix array [2, 3].
 
-- `rlz<_diff_access>` stores the RLZ of the differential suffix array; its reference consists of segments of the
-  input. It is built in parallel, optionally with the phrases on disk during the construction.
+- `rlz<_diff_access>` stores the RLZ of the differential suffix array. Its reference consists of segments of the input.
+  It is built in parallel. Optionally, the phrases are stored on disk during the construction.
 - A decode context decodes the values to the left or to the right of any position.
 
 ## Build
@@ -18,22 +19,27 @@ cmake -B build
 cmake --build build -j
 ```
 
-`cmake` downloads the submodule [string-utils](https://github.com/LukasNalbach/string-utils). The tests are written to
-`build/tests/` if `RLZ_REF_BUILD_TESTS` is switched on (`OFF` by default). The general options and environment
-variables (`RLZ_REF_MARCH_NATIVE`, ...) are described in string-utils.
+`cmake` downloads the submodule [string-utils](https://github.com/LukasNalbach/string-utils). Its
+[README](https://github.com/LukasNalbach/string-utils#options-and-environment-variables) describes the general options
+and environment variables, e.g. `RLZ_REF_MARCH_NATIVE`. The tests are written to `build/tests/` if `RLZ_REF_BUILD_TESTS`
+is switched on (default: `OFF`).
 
 ### macOS
 
-Apple Clang has no OpenMP runtime; install LLVM's `libomp` and the build tools with [Homebrew](https://brew.sh) (the
-compiler comes with Xcode or the Command Line Tools, version 26 or later, `xcode-select --install`):
+Apple Clang does not include an OpenMP runtime. Install LLVM's `libomp` and the build tools with
+[Homebrew](https://brew.sh):
 
 ```shell
 brew install cmake ninja libomp
 ```
 
-Then build as above. CMake finds `libomp` in Homebrew or MacPorts, or in the prefix given with `-DOpenMP_ROOT=<prefix>`;
-see [string-utils](https://github.com/LukasNalbach/string-utils#macos) for the details and the differences from Linux.
-Tested on Apple silicon with Apple Clang 21 (macOS 26).
+The compiler is part of Xcode and of the Command Line Tools, which `xcode-select --install` installs. Version 26 or
+later is required.
+
+Then build as described above. CMake finds `libomp` if it was installed with Homebrew or MacPorts. For any other
+installation, pass its directory with `-DOpenMP_ROOT=<prefix>`. The README of
+[string-utils](https://github.com/LukasNalbach/string-utils#macos) describes the differences from Linux. The build was
+tested on Apple silicon with Apple Clang 21 (macOS 26).
 
 ## C++ usage
 
@@ -44,8 +50,8 @@ add_subdirectory(rlz-ref/ EXCLUDE_FROM_ALL)
 target_link_libraries(<target> PRIVATE rlz_ref)
 ```
 
-The construction reads the differential suffix array from a function and needs the disjoint interval sequence of
-Phi_inv:
+The construction reads the differential suffix array from a function. It also needs the disjoint interval sequence of
+Phi_inv, the function that maps each suffix array value to the next one:
 
 ```cpp
 #include <algorithm>
@@ -113,8 +119,12 @@ cmake --build build
 build/tests/test-rlz-ref
 ```
 
-The tests check random inputs for at most `RLZ_REF_TEST_SECONDS` seconds (default 10) or `RLZ_REF_TEST_ITERATIONS`
-inputs (default 1000) per function. A failed test prints its seed; `RLZ_REF_TEST_SEED=<seed>` repeats its inputs.
+The tests check the functions with random inputs. These environment variables control them:
+
+- `RLZ_REF_TEST_SECONDS`: the maximum time per function in seconds (default: 10)
+- `RLZ_REF_TEST_ITERATIONS`: the maximum number of inputs per function (default: 1000)
+- `RLZ_REF_TEST_SEED`: the seed of the inputs. A failed test prints its seed; run the test with this seed to repeat its
+  inputs.
 
 ## References
 
